@@ -1,0 +1,221 @@
+
+
+.login-page {
+  position: relative; /* щоб кружки могли позиціюватися всередині */
+  min-height: 100vh;
+  background: #0E0F1F;
+  color: white;
+  font-family: Inter, sans-serif;
+  overflow: hidden; /* щоб кружки не виходили за межі */
+}
+
+.header-login {
+  background: #131423;
+  padding: 18px 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 25px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* центр */
+.login-content {
+  position: relative; /* щоб бути над кружками */
+  max-width: 700px;
+  margin: 80px auto;
+  text-align: center;
+  z-index: 1;
+}
+
+/* заголовок */
+.login-content h2 {
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 40px;
+  font-style: normal;
+  line-height: 52px;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+}
+
+/* текст */
+.login-content p {
+  margin-bottom: 40px;
+  margin-top: 40px;
+  font-size: 18px;
+  font-weight: 300;
+  font-style: normal;
+  line-height: 22px;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+}
+
+.login-content a {
+  color: white;
+  text-decoration: none;
+  font-weight: 400;
+  transition: 0.2s;
+  letter-spacing: 1px;
+}
+
+/* форма */
+.message-form {
+  display: flex;
+  flex-direction: column; /* або row, якщо хочеш input + button в ряд */
+  gap: 16px; /* відстань між input та кнопкою */
+  width: 80%; /* підлаштовується під батьківський контейнер */
+  max-width: 645px; /* обмеження ширини */
+  margin: 0 auto; /* центрування */
+  letter-spacing: 1px;
+}
+
+
+/* input */
+.message-input {
+  background: #545560; /* як у твоєму первісному стилі */
+  border: none;
+  padding: 20px 25px; /* збільшив padding, щоб відповідало формі */
+  border-radius: 100px; /* як у твоєму стилі Rectangle 9 */
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  letter-spacing: 1px;
+  color: white;
+  font-size: 16px;
+}
+
+.message-input::placeholder {
+  font-size: 16px;
+  color: white;
+  opacity: 0.6; /* важливо, бо деякі браузери зменшують непрозорість */
+}
+
+
+/* кнопка */
+.send-btn {
+  background: #f4df8e;
+  color: #111;
+  border: none;
+  padding: 18px;
+  border-radius: 100px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  align-self: center;
+  letter-spacing: 1px;
+  margin-top: 15px;
+}
+
+.login-page::before,
+.login-page::after,
+.login-page .circle-1,
+.login-page .circle-2,
+.login-page .circle-3 {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0; /* позаду всього контенту */
+}
+
+/* Кружки через псевдоелементи або класи */
+.login-page::before {
+  content: '';
+  width: 260px;
+  height: 260px;
+  top: 350px;
+  left: 985px;
+  background-image:
+          linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+          url('./assets/1.jpg');
+}
+
+.login-page::after {
+  width: 240px;
+  height: 240px;
+  top: 590px;
+  right: 460px;
+  background-image:
+          linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+          url('./assets/2.jpg');
+}
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0; /* під контентом */
+}
+
+.circle-1 {
+  width: 160px;
+  height: 160px;
+  top: 573px;
+  left: 475px;
+  background-image:
+          linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), /* затемнення 10% */
+          url('./assets/3.png'); /* шлях до фото */
+}
+
+.circle-2 {
+  width: 310px;
+  height: 310px;
+  top: 265px;
+  left: 150px;
+  background-image:
+          linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+          url('./assets/4.jpg');
+}
+
+.small-circle {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #131423; /* як у твоєму прикладі */
+  z-index: 0; /* позаду контенту */
+}
+
+/* Розташування 4 кружків */
+.small-1 {
+  top: 125px;
+  left: 400px;
+}
+
+.small-2 {
+  top: 200px;
+  left: 1200px;
+}
+
+.small-3 {
+  top: 630px;
+  left: 1250px;
+}
+
+.small-4 {
+  top: 600px;
+  left: 100px;
+}
+
+.error-text-login {
+  margin-bottom: 25px;
+  font-size: 13px;
+  color: #e53935;
+  font-weight: 500;
+  text-align: center;
+  animation: fadeIn 0.2s ease-in-out;
+  letter-spacing: 1px;
+}
+
+
+
