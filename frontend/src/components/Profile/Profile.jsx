@@ -10,7 +10,7 @@ function Profile({socketServerChat, socketServerUser, setCurrentUser, currentUse
     const navigate = useNavigate();
 
     useEffect(() => {
-        socketServerChat.emit("get-available-rooms");
+        socketServerChat.emit("get-available-rooms", { token: currentUser?.token });
 
         const handleAvailableRooms = (rooms) => {
             setAvailableRooms(rooms);
@@ -48,6 +48,7 @@ function Profile({socketServerChat, socketServerUser, setCurrentUser, currentUse
         reader.onload = () => {
             if (typeof reader.result === "string") {
                 socketServerUser.emit("update-profile-img", {
+                    token: currentUser.token,
                     id: currentUser.id,
                     profileImg: reader.result
                 });

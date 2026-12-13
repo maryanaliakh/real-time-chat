@@ -59,6 +59,7 @@ function Chat({currentUser, logout, socketServerChat, room, loadingUser, setRoom
 
         const joinRoom = () => {
             socketServerChat.emit("join-room", {
+                    token: currentUser.token,
                 room: activeRoom,
                 id: currentUser.id,
                 name: currentUser.name,
@@ -86,7 +87,7 @@ function Chat({currentUser, logout, socketServerChat, room, loadingUser, setRoom
 
     const exitChat = () => {
         if (socketServerChat && activeRoom) {
-            socketServerChat.emit("leave-room", { room, id: currentUser.id });
+            socketServerChat.emit("leave-room", { room: activeRoom, token: currentUser.token });
             localStorage.removeItem(`messages-${activeRoom}`);
         }
 
@@ -144,7 +145,7 @@ function Chat({currentUser, logout, socketServerChat, room, loadingUser, setRoom
                                     </div>
                                 );
                             })}
-                            <Message currentUser={currentUser} socketServerChat={socketServerChat} room={room} setMessageList={setMessageList}/>
+                            <Message currentUser={currentUser} socketServerChat={socketServerChat} room={activeRoom} setMessageList={setMessageList}/>
                         </div>
                     </div>
                 </div>

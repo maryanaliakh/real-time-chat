@@ -21,6 +21,7 @@ function Message({currentUser, socketServerChat, room, setMessageList}) {
 
         if (message !== "") {
             const messageData = {
+                token: currentUser.token,
                 room: room,
                 userId: currentUser.id,
                 name: currentUser.name,

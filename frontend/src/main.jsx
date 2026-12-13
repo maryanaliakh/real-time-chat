@@ -5,8 +5,8 @@ import App from './App.jsx'
 import './App.css'
 import { io } from 'socket.io-client';
 
-export const socketServerUser = io('http://localhost:1111');
-export const socketServerChat = io('http://localhost:2222');
+export const socketServerUser = io(import.meta.env.VITE_USER_SERVER_URL || "http://localhost:1111");
+export const socketServerChat = io(import.meta.env.VITE_CHAT_SERVER_URL || "http://localhost:2222");
 
 createRoot(document.getElementById('root')).render(
     <BrowserRouter>
